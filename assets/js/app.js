@@ -199,3 +199,20 @@ formOrcamento?.addEventListener("submit", async (e) => {
 btnNovoEnvio?.addEventListener("click", () => {
   atualizarVisualModal();
 });
+
+const header = document.querySelector('header');
+
+function atualizarBordaHeader() {
+  if (!header) return;
+
+  if (window.scrollY > 12) {
+    header.classList.remove('border-transparent');
+    header.classList.add('border-limebrand-300', 'shadow-xs');
+  } else {
+    header.classList.add('border-transparent');
+    header.classList.remove('border-limebrand-300', 'shadow-xs');
+  }
+}
+
+window.addEventListener('scroll', atualizarBordaHeader, { passive: true });
+atualizarBordaHeader();
