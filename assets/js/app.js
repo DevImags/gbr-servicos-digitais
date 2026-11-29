@@ -70,14 +70,12 @@ function abrirModal(servicoPreSelecionado = "") {
   }
   atualizarVisualModal();
   modal.classList.remove("hidden");
-  modal.classList.add("flex");
   document.body.classList.add("overflow-hidden");
 }
 
 function fecharModal() {
   if (!modal) return;
   modal.classList.add("hidden");
-  modal.classList.remove("flex");
   document.body.classList.remove("overflow-hidden");
 }
 
