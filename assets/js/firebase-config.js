@@ -19,11 +19,17 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-initializeAppCheck(app, {
-  provider: new ReCaptchaEnterpriseProvider("6LeTvS0uAAAAANcwlAkiWE4tBbE_QBhjZcfT1Wwc"),
-  isTokenAutoRefreshEnabled: true
-});
+export let appCheck = null;
+try {
+  appCheck = initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider("6LeTvS0uAAAAANcwlAkiWE4tBbE_QBhjZcfT1Wwc"),
+    isTokenAutoRefreshEnabled: true
+  });
+} catch (err) {
+  console.warn("App Check não inicializou:", err);
+}
 
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
 export const db = getFirestore(app);
