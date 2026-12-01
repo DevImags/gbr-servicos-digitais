@@ -1,5 +1,10 @@
-import { signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+/* ==========================================================================
+   app.js
+   Modal de orçamento + autenticação Google (Firebase) + borda do header.
+   Todo acesso ao Firebase passa por contact-service.js / firebase-config.js.
+   ========================================================================== */
 
+// ---------- Elementos do modal ----------
 const modal = document.getElementById("modal-contato");
 const btnFecharModal = document.getElementById("btn-fechar-modal");
 const overlayModal = document.getElementById("modal-overlay");
@@ -16,6 +21,7 @@ const btnNovoEnvio = document.getElementById("btn-novo-envio");
 const usuarioLogadoNome = document.getElementById("usuario-logado-nome");
 const usuarioLogadoEmail = document.getElementById("usuario-logado-email");
 
+// ---------- Elementos do formulário ----------
 const formOrcamento = document.getElementById("form-orcamento");
 const inputEmpresa = document.getElementById("campo-empresa");
 const selectServico = document.getElementById("campo-servico");
@@ -25,9 +31,11 @@ const textareaMensagem = document.getElementById("campo-mensagem");
 const feedbackErro = document.getElementById("feedback-erro");
 const btnSubmit = document.getElementById("btn-submit-orcamento");
 
+// ---------- Estado ----------
 let usuarioAtual = null;
 let servicoFirebase = null;
 
+// ---------- Helpers de UI ----------
 function exibirErro(mensagem) {
   if (!feedbackErro) return;
   feedbackErro.textContent = mensagem;
@@ -79,6 +87,7 @@ function fecharModal() {
   document.body.classList.remove("overflow-hidden");
 }
 
+// ---------- Abrir / fechar modal ----------
 botoesAbrirModal.forEach((btn) => {
   btn.addEventListener("click", (e) => {
     e.preventDefault();
@@ -88,6 +97,7 @@ botoesAbrirModal.forEach((btn) => {
 });
 
 btnFecharModal?.addEventListener("click", fecharModal);
+
 overlayModal?.addEventListener("click", (e) => {
   if (e.target === overlayModal) {
     fecharModal();
@@ -100,6 +110,8 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// ---------- Carregamento do Firebase (dinâmico) ----------
+// O import dinâmico evita que um erro no Firebase quebre o restante do site.
 (async () => {
   try {
     const firebaseMod = await import("./firebase-config.js");
@@ -117,10 +129,12 @@ document.addEventListener("keydown", (e) => {
   }
 })();
 
+// ---------- Login com Google ----------
 btnLoginGoogle?.addEventListener("click", async () => {
   limparErro();
+
   if (!servicoFirebase?.autenticarClienteGoogle) {
-    exibirErro("Verifique a configuração do Firebase em assets/js/firebase-config.js e do App Check.");
+    exibirErro("Verifique a configuração do Firebase em firebase-config.js e do App Check.");
     return;
   }
 
@@ -128,19 +142,23 @@ btnLoginGoogle?.addEventListener("click", async () => {
   btnLoginGoogle.textContent = "Verificando conta...";
 
   try {
-    await servicoFirebase.autenticarClienteGoogle();
+    usuarioAtual = await servicoFirebase.autenticarClienteGoogle();
     atualizarVisualModal();
   } catch (err) {
     etapaForm?.classList.add("hidden");
     etapaSucesso?.classList.add("hidden");
     etapaAuth?.classList.remove("hidden");
 
-    if (err?.code === "auth/popup-closed-by-user") {
+    if (err?.code === "auth/popup-closed-by-user" || err?.code === "auth/cancelled-popup-request") {
       exibirErro("A janela de login foi fechada antes de concluir. Clique em 'Continuar com Google' novamente.");
     } else if (err?.code === "auth/popup-blocked") {
       exibirErro("O navegador bloqueou a janela pop-up. Permita pop-ups para este site e tente novamente.");
+    } else if (err?.code === "auth/unauthorized-domain") {
+      exibirErro("Este domínio não está autorizado no Firebase. Adicione-o em Authentication > Configurações > Domínios autorizados.");
+    } else if (typeof err?.code === "string" && err.code.startsWith("appCheck/")) {
+      exibirErro("Falha na verificação de segurança (App Check). Recarregue a página e tente novamente.");
     } else {
-      exibirErro("Não foi possível concluir a verificação com o Google. Confirme o domínio autorizado no Firebase.");
+      exibirErro("Não foi possível concluir a verificação com o Google. Tente novamente em instantes.");
     }
     console.error(err);
   } finally {
@@ -149,13 +167,18 @@ btnLoginGoogle?.addEventListener("click", async () => {
   }
 });
 
+// ---------- Trocar conta ----------
 btnTrocarConta?.addEventListener("click", async () => {
-  if (servicoFirebase?.auth) {
-    await signOut(servicoFirebase.auth);
+  try {
+    await servicoFirebase?.sairDaConta?.();
+    // O observarUsuario() já atualiza a tela quando o usuário sai.
+  } catch (err) {
+    exibirErro("Não foi possível sair da conta. Tente novamente.");
+    console.error(err);
   }
-  atualizarVisualModal();
 });
 
+// ---------- Envio do formulário ----------
 formOrcamento?.addEventListener("submit", async (e) => {
   e.preventDefault();
   limparErro();
@@ -200,19 +223,20 @@ btnNovoEnvio?.addEventListener("click", () => {
   atualizarVisualModal();
 });
 
-const header = document.querySelector('header');
+// ---------- Borda do header ao rolar ----------
+const header = document.querySelector("header");
 
 function atualizarBordaHeader() {
   if (!header) return;
 
   if (window.scrollY > 12) {
-    header.classList.remove('border-transparent');
-    header.classList.add('border-limebrand-300', 'shadow-xs');
+    header.classList.remove("border-transparent");
+    header.classList.add("border-limebrand-300", "shadow-xs");
   } else {
-    header.classList.add('border-transparent');
-    header.classList.remove('border-limebrand-300', 'shadow-xs');
+    header.classList.add("border-transparent");
+    header.classList.remove("border-limebrand-300", "shadow-xs");
   }
 }
 
-window.addEventListener('scroll', atualizarBordaHeader, { passive: true });
+window.addEventListener("scroll", atualizarBordaHeader, { passive: true });
 atualizarBordaHeader();
