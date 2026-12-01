@@ -25,3 +25,15 @@ body {
 .group:hover .pill-arrow {
   transform: translate(2px, -2px);
 }
+
+/* Modal: centraliza quando aberto */
+#modal-contato:not(.hidden) {
+  display: flex;
+}
+
+/* Cartão rola por dentro se o formulário passar da altura da tela */
+#modal-contato > .relative {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
