@@ -22,7 +22,7 @@ const app = initializeApp(firebaseConfig);
 export let appCheck = null;
 try {
   appCheck = initializeAppCheck(app, {
-    provider: new ReCaptchaEnterpriseProvider("6LeTvS0uAAAAANcwlAkiWE4tBbE_QBhjZcfT1Wwc"),
+    provider: new ReCaptchaEnterpriseProvider("6LeTvS0uAAAAANcwIAkiWE4tBbE_QBhjZcfT1Wwc"),
     isTokenAutoRefreshEnabled: true
   });
 } catch (err) {
