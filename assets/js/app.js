@@ -1,8 +1,13 @@
 /* ==========================================================================
    app.js
-   Modal de orçamento + autenticação Google (Firebase) + borda do header.
+   Modal de orçamento + menu mobile + autenticação Google (Firebase) + header.
    Todo acesso ao Firebase passa por contact-service.js / firebase-config.js.
    ========================================================================== */
+
+// ---------- Elementos do menu mobile ----------
+const btnMenuMobile = document.getElementById("btn-menu-mobile");
+const menuMobile = document.getElementById("menu-mobile");
+const iconeMenuMobile = document.getElementById("icone-menu-mobile");
 
 // ---------- Elementos do modal ----------
 const modal = document.getElementById("modal-contato");
@@ -34,6 +39,27 @@ const btnSubmit = document.getElementById("btn-submit-orcamento");
 // ---------- Estado ----------
 let usuarioAtual = null;
 let servicoFirebase = null;
+let ultimoElementoFocado = null;
+
+// ---------- Menu Mobile ----------
+function alternarMenuMobile(forcarFechar = false) {
+  if (!menuMobile || !btnMenuMobile) return;
+  const estaAberto = !menuMobile.classList.contains("hidden");
+  const abrir = forcarFechar ? false : !estaAberto;
+
+  menuMobile.classList.toggle("hidden", !abrir);
+  btnMenuMobile.setAttribute("aria-expanded", String(abrir));
+  btnMenuMobile.setAttribute("aria-label", abrir ? "Fechar menu de navegação" : "Abrir menu de navegação");
+  if (iconeMenuMobile) {
+    iconeMenuMobile.textContent = abrir ? "✕" : "☰";
+  }
+}
+
+btnMenuMobile?.addEventListener("click", () => alternarMenuMobile());
+
+menuMobile?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => alternarMenuMobile(true));
+});
 
 // ---------- Helpers de UI ----------
 function exibirErro(mensagem) {
@@ -46,6 +72,15 @@ function limparErro() {
   if (!feedbackErro) return;
   feedbackErro.textContent = "";
   feedbackErro.classList.add("hidden");
+}
+
+function obterElementosFocaveisModal() {
+  if (!modal) return [];
+  return Array.from(
+    modal.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => el.offsetParent !== null);
 }
 
 function atualizarVisualModal() {
@@ -73,21 +108,36 @@ function abrirModal(servicoPreSelecionado = "") {
     console.warn("Elemento #modal-contato não encontrado no DOM.");
     return;
   }
+  ultimoElementoFocado = document.activeElement;
+  alternarMenuMobile(true);
+
   if (servicoPreSelecionado && selectServico) {
     selectServico.value = servicoPreSelecionado;
   }
   atualizarVisualModal();
   modal.classList.remove("hidden");
+  modal.classList.add("flex");
   document.body.classList.add("overflow-hidden");
+
+  // Move o foco para dentro do modal
+  const focaveis = obterElementosFocaveisModal();
+  if (focaveis.length > 0) {
+    focaveis[0].focus();
+  }
 }
 
 function fecharModal() {
   if (!modal) return;
   modal.classList.add("hidden");
+  modal.classList.remove("flex");
   document.body.classList.remove("overflow-hidden");
+
+  if (ultimoElementoFocado && typeof ultimoElementoFocado.focus === "function") {
+    ultimoElementoFocado.focus();
+  }
 }
 
-// ---------- Abrir / fechar modal ----------
+// ---------- Abrir / fechar modal e Focus Trap ----------
 botoesAbrirModal.forEach((btn) => {
   btn.addEventListener("click", (e) => {
     e.preventDefault();
@@ -105,13 +155,31 @@ overlayModal?.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+  if (!modal || modal.classList.contains("hidden")) return;
+
+  if (e.key === "Escape") {
     fecharModal();
+    return;
+  }
+
+  if (e.key === "Tab") {
+    const focaveis = obterElementosFocaveisModal();
+    if (focaveis.length === 0) return;
+
+    const primeiro = focaveis[0];
+    const ultimo = focaveis[focaveis.length - 1];
+
+    if (e.shiftKey && document.activeElement === primeiro) {
+      e.preventDefault();
+      ultimo.focus();
+    } else if (!e.shiftKey && document.activeElement === ultimo) {
+      e.preventDefault();
+      primeiro.focus();
+    }
   }
 });
 
 // ---------- Carregamento do Firebase (dinâmico) ----------
-// O import dinâmico evita que um erro no Firebase quebre o restante do site.
 (async () => {
   try {
     const firebaseMod = await import("./firebase-config.js");
@@ -171,7 +239,6 @@ btnLoginGoogle?.addEventListener("click", async () => {
 btnTrocarConta?.addEventListener("click", async () => {
   try {
     await servicoFirebase?.sairDaConta?.();
-    // O observarUsuario() já atualiza a tela quando o usuário sai.
   } catch (err) {
     exibirErro("Não foi possível sair da conta. Tente novamente.");
     console.error(err);
@@ -196,7 +263,7 @@ formOrcamento?.addEventListener("submit", async (e) => {
     mensagem: textareaMensagem?.value || ""
   };
 
-  const textoOriginal = btnSubmit?.textContent || "Enviar solicitação ↗";
+  const textoOriginal = btnSubmit?.innerHTML || "Enviar solicitação";
   if (btnSubmit) {
     btnSubmit.disabled = true;
     btnSubmit.textContent = "Enviando com segurança...";
@@ -214,7 +281,7 @@ formOrcamento?.addEventListener("submit", async (e) => {
   } finally {
     if (btnSubmit) {
       btnSubmit.disabled = false;
-      btnSubmit.textContent = textoOriginal;
+      btnSubmit.innerHTML = textoOriginal;
     }
   }
 });
