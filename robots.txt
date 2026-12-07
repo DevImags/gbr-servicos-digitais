@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devimags.github.io/gbr-servicos-digitais/sitemap.xml
+Sitemap: https://gbr.devimags.com.br/sitemap.xml
