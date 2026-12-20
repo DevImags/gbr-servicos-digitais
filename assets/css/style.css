@@ -69,3 +69,15 @@ textarea:focus-visible {
     transform: none;
   }
 }
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+select,
+summary,
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
