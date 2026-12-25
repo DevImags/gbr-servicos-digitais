@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -33,126 +33,128 @@
 
     <!-- Dados estruturados (JSON-LD) -->
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://gbr.devimags.com.br/#website",
-      "url": "https://gbr.devimags.com.br/",
-      "name": "GBR's Serviços Digitais",
-      "inLanguage": "pt-BR",
-      "publisher": {
-        "@id": "https://gbr.devimags.com.br/#organizacao"
-      }
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://gbr.devimags.com.br/#organizacao",
-      "name": "GBR's Serviços Digitais",
-      "url": "https://gbr.devimags.com.br/",
-      "image": "https://gbr.devimags.com.br/assets/img/og-image.png",
-      "description": "Organizamos o Perfil da Empresa no Google (Maps) e criamos sites profissionais para autônomos, comércios e pequenos negócios em São Paulo.",
-      "slogan": "Presença digital para negócios reais",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Estado de São Paulo"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressRegion": "SP",
-        "addressCountry": "BR"
-      },
-      "knowsLanguage": "pt-BR",
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Serviços",
-        "itemListElement": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
           {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Perfil da Empresa no Google",
-              "description": "Criação ou configuração do perfil, informações, horários e serviços, e orientação para a verificação."
+            "@type": "WebSite",
+            "@id": "https://gbr.devimags.com.br/#website",
+            "url": "https://gbr.devimags.com.br/",
+            "name": "GBR's Serviços Digitais",
+            "inLanguage": "pt-BR",
+            "publisher": {
+              "@id": "https://gbr.devimags.com.br/#organizacao"
             }
           },
           {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Criação de sites profissionais",
-              "description": "Site com layout adaptado ao celular, páginas de serviços e contato e estrutura básica para buscadores."
+            "@type": "ProfessionalService",
+            "@id": "https://gbr.devimags.com.br/#organizacao",
+            "name": "GBR's Serviços Digitais",
+            "url": "https://gbr.devimags.com.br/",
+            "image": "https://gbr.devimags.com.br/assets/img/og-image.png",
+            "description": "Organizamos o Perfil da Empresa no Google (Maps) e criamos sites profissionais para autônomos, comércios e pequenos negócios em São Paulo.",
+            "slogan": "Presença digital para negócios reais",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Estado de São Paulo"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "SP",
+              "addressCountry": "BR"
+            },
+            "knowsLanguage": "pt-BR",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Serviços",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Perfil da Empresa no Google",
+                    "description": "Criação ou configuração do perfil, informações, horários e serviços, e orientação para a verificação."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Criação de sites profissionais",
+                    "description": "Site com layout adaptado ao celular, páginas de serviços e contato e estrutura básica para buscadores."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Manutenção e suporte contínuo",
+                    "description": "Atualização de conteúdo e ajustes no site e no perfil, conforme a necessidade."
+                  }
+                }
+              ]
             }
           },
           {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Manutenção e suporte contínuo",
-              "description": "Atualização de conteúdo e ajustes no site e no perfil, conforme a necessidade."
+            "@type": "WebPage",
+            "@id": "https://gbr.devimags.com.br/#pagina",
+            "url": "https://gbr.devimags.com.br/",
+            "name": "Perfil no Google e Sites Profissionais | GBR's Serviços Digitais",
+            "description": "Organizamos o Perfil da Empresa no Google (Maps) e criamos sites profissionais para autônomos, comércios e pequenos negócios em São Paulo.",
+            "inLanguage": "pt-BR",
+            "isPartOf": {
+              "@id": "https://gbr.devimags.com.br/#website"
+            },
+            "about": {
+              "@id": "https://gbr.devimags.com.br/#organizacao"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://gbr.devimags.com.br/assets/img/og-image.png",
+              "width": 1200,
+              "height": 630
             }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://gbr.devimags.com.br/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Quanto custa o serviço?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "O investimento depende do que seu negócio precisa. Após a conversa inicial, você recebe uma proposta com escopo, prazo e valores."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Em quanto tempo fica pronto?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "O prazo é combinado na proposta e depende do projeto, do envio dos materiais e das etapas de aprovação."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Você garante a aprovação do perfil no Google?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. A verificação e a publicação seguem os critérios do Google. Ajudamos na configuração e orientamos você durante o processo."
+                }
+              }
+            ]
           }
         ]
       }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://gbr.devimags.com.br/#pagina",
-      "url": "https://gbr.devimags.com.br/",
-      "name": "Perfil no Google e Sites Profissionais | GBR's Serviços Digitais",
-      "description": "Organizamos o Perfil da Empresa no Google (Maps) e criamos sites profissionais para autônomos, comércios e pequenos negócios em São Paulo.",
-      "inLanguage": "pt-BR",
-      "isPartOf": {
-        "@id": "https://gbr.devimags.com.br/#website"
-      },
-      "about": {
-        "@id": "https://gbr.devimags.com.br/#organizacao"
-      },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://gbr.devimags.com.br/assets/img/og-image.png",
-        "width": 1200,
-        "height": 630
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://gbr.devimags.com.br/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Quanto custa o serviço?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "O investimento depende do que seu negócio precisa. Após a conversa inicial, você recebe uma proposta com escopo, prazo e valores."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Em quanto tempo fica pronto?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "O prazo é combinado na proposta e depende do projeto, do envio dos materiais e das etapas de aprovação."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Você garante a aprovação do perfil no Google?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Não. A verificação e a publicação seguem os critérios do Google. Ajudamos na configuração e orientamos você durante o processo."
-          }
-        }
-      ]
-    }
-  ]
-}
     </script>
 
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2313221c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='800' fill='%23d7f466'%3EG%3C/text%3E%3C/svg%3E" />
+    <link rel="shortcut icon" href="assets/img/gbr logo/logo-favicon.ico" />
+    <link rel="apple-touch-icon" href="assets/img/gbr logo/logo-apple-touch-icon.png" />
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -167,17 +169,14 @@
     <!-- Link de salto para acessibilidade -->
     <a
       href="#conteudo-principal"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-limebrand-300 focus:text-forest-950 focus:font-extrabold focus:px-4 focus:py-2.5 focus:rounded-full focus:shadow-lg"
-    >
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-limebrand-300 focus:text-forest-950 focus:font-extrabold focus:px-4 focus:py-2.5 focus:rounded-full focus:shadow-lg">
       Pular para o conteúdo principal
     </a>
 
     <!-- NAVBAR -->
     <header class="sticky top-0 z-40 bg-forest-950/95 backdrop-blur-md border-b-2 border-limebrand-300">
       <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
-        <a href="./" class="text-lg font-extrabold tracking-tight text-white">
-          GBR's Serviços Digitais
-        </a>
+        <a href="./" class="text-lg font-extrabold tracking-tight text-white"> GBR's Serviços Digitais </a>
 
         <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-8 text-sm font-medium text-white/85">
           <a href="#servicos" class="hover:text-limebrand-300 transition-colors">Serviços</a>
@@ -190,8 +189,7 @@
           <button
             type="button"
             data-open-modal
-            class="group inline-flex items-center gap-2.5 bg-limebrand-300 text-forest-950 text-xs sm:text-sm font-extrabold px-4 sm:px-5 py-2.5 rounded-full hover:bg-limebrand-400 transition-colors"
-          >
+            class="group inline-flex items-center gap-2.5 bg-limebrand-300 text-forest-950 text-xs sm:text-sm font-extrabold px-4 sm:px-5 py-2.5 rounded-full hover:bg-limebrand-400 transition-colors">
             <span>Vamos conversar</span>
             <span class="pill-arrow" aria-hidden="true">↗</span>
           </button>
@@ -202,19 +200,14 @@
             aria-expanded="false"
             aria-controls="menu-mobile"
             aria-label="Abrir menu de navegação"
-            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors"
-          >
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors">
             <span id="icone-menu-mobile" aria-hidden="true" class="text-base font-bold">☰</span>
           </button>
         </div>
       </div>
 
       <!-- MENU MOBILE -->
-      <nav
-        id="menu-mobile"
-        aria-label="Navegação mobile"
-        class="hidden md:hidden bg-forest-950 border-t border-white/10 px-6 py-4 space-y-3 text-sm font-medium text-white/90"
-      >
+      <nav id="menu-mobile" aria-label="Navegação mobile" class="hidden md:hidden bg-forest-950 border-t border-white/10 px-6 py-4 space-y-3 text-sm font-medium text-white/90">
         <a href="#servicos" class="block py-1.5 hover:text-limebrand-300 transition-colors">Serviços</a>
         <a href="#como-funciona" class="block py-1.5 hover:text-limebrand-300 transition-colors">Como funciona</a>
         <a href="#projetos" class="block py-1.5 hover:text-limebrand-300 transition-colors">Projetos</a>
@@ -228,9 +221,7 @@
         <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <!-- Coluna Esquerda -->
           <div class="lg:col-span-6 space-y-6">
-            <div class="inline-flex items-center bg-limebrand-300 text-forest-950 text-xs font-extrabold tracking-wider uppercase px-3 py-1 rounded-full">
-              Presença digital. Crescimento real.
-            </div>
+            <div class="inline-flex items-center bg-limebrand-300 text-forest-950 text-xs font-extrabold tracking-wider uppercase px-3 py-1 rounded-full">Presença digital. Crescimento real.</div>
 
             <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.06] text-forest-950">
               Sua empresa<br />
@@ -239,15 +230,15 @@
             </h1>
 
             <p class="text-base sm:text-lg text-forest-950/80 leading-relaxed max-w-md">
-              Organizamos o seu <strong class="font-bold">Perfil da Empresa no Google</strong> e criamos o seu <strong class="font-bold">site profissional</strong>: para você aparecer no Google Maps, transmitir confiança e conquistar novas oportunidades.
+              Organizamos o seu <strong class="font-bold">Perfil da Empresa no Google</strong> e criamos o seu <strong class="font-bold">site profissional</strong>: para você aparecer no Google Maps,
+              transmitir confiança e conquistar novas oportunidades.
             </p>
 
             <div class="pt-2 flex flex-wrap items-center gap-5">
               <button
                 type="button"
                 data-open-modal
-                class="group inline-flex items-center gap-3 bg-forest-950 text-white text-sm font-semibold px-6 py-3.5 rounded-full hover:bg-[#1e352c] transition-colors"
-              >
+                class="group inline-flex items-center gap-3 bg-forest-950 text-white text-sm font-semibold px-6 py-3.5 rounded-full hover:bg-[#1e352c] transition-colors">
                 <span>Quero destacar meu negócio</span>
                 <span class="pill-arrow text-limebrand-300" aria-hidden="true">↗</span>
               </button>
@@ -309,9 +300,7 @@
                 </div>
               </div>
 
-              <p class="mt-3 text-xs font-semibold tracking-wider uppercase text-forest-950/75 px-1">
-                Exemplos ilustrativos · A sua marca, em destaque
-              </p>
+              <p class="mt-3 text-xs font-semibold tracking-wider uppercase text-forest-950/75 px-1">Exemplos ilustrativos · A sua marca, em destaque</p>
             </div>
           </div>
         </div>
@@ -373,8 +362,7 @@
                 type="button"
                 data-open-modal
                 data-servico="Perfil da Empresa no Google"
-                class="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-forest-950 border-t border-black/15 pt-4 text-left"
-              >
+                class="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-forest-950 border-t border-black/15 pt-4 text-left">
                 <span>Quero aparecer no Google</span>
                 <span class="pill-arrow" aria-hidden="true">↗</span>
               </button>
@@ -400,8 +388,7 @@
                 type="button"
                 data-open-modal
                 data-servico="Criação de site profissional"
-                class="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-forest-950 border-t border-black/15 pt-4 text-left"
-              >
+                class="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-forest-950 border-t border-black/15 pt-4 text-left">
                 <span>Quero meu próprio site</span>
                 <span class="pill-arrow" aria-hidden="true">↗</span>
               </button>
@@ -427,17 +414,14 @@
                 type="button"
                 data-open-modal
                 data-servico="Manutenção e suporte contínuo"
-                class="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-forest-950 border-t border-black/15 pt-4 text-left"
-              >
+                class="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-forest-950 border-t border-black/15 pt-4 text-left">
                 <span>Preciso de uma mão</span>
                 <span class="pill-arrow" aria-hidden="true">↗</span>
               </button>
             </div>
           </div>
 
-          <p class="mt-6 text-xs text-forest-950/75">
-            O perfil no Google é gratuito. O serviço contratado é de configuração e suporte; a verificação depende do Google.
-          </p>
+          <p class="mt-6 text-xs text-forest-950/75">O perfil no Google é gratuito. O serviço contratado é de configuração e suporte; a verificação depende do Google.</p>
         </div>
       </section>
 
@@ -503,9 +487,7 @@
                 </p>
                 <p class="text-xs text-sand-800/85">Projetos com propósito. Do primeiro traço ao seu novo lugar.</p>
                 <div class="pt-2">
-                  <span class="inline-flex items-center gap-1.5 bg-sand-800 text-white text-xs font-semibold px-4 py-2 rounded-full">
-                    Vamos projetar juntos <span aria-hidden="true">↗</span>
-                  </span>
+                  <span class="inline-flex items-center gap-1.5 bg-sand-800 text-white text-xs font-semibold px-4 py-2 rounded-full"> Vamos projetar juntos <span aria-hidden="true">↗</span> </span>
                 </div>
               </div>
 
@@ -563,16 +545,12 @@
 
             <div class="py-6">
               <h3 class="text-base font-bold text-forest-950 mb-2">Em quanto tempo fica pronto?</h3>
-              <p class="text-sm text-forest-950/80 leading-relaxed">
-                O prazo é combinado na proposta e depende do projeto, do envio dos materiais e das etapas de aprovação.
-              </p>
+              <p class="text-sm text-forest-950/80 leading-relaxed">O prazo é combinado na proposta e depende do projeto, do envio dos materiais e das etapas de aprovação.</p>
             </div>
 
             <div class="py-6">
               <h3 class="text-base font-bold text-forest-950 mb-2">Você garante a aprovação do perfil no Google?</h3>
-              <p class="text-sm text-forest-950/80 leading-relaxed">
-                Não. A verificação e a publicação seguem os critérios do Google. Ajudamos na configuração e orientamos você durante o processo.
-              </p>
+              <p class="text-sm text-forest-950/80 leading-relaxed">Não. A verificação e a publicação seguem os critérios do Google. Ajudamos na configuração e orientamos você durante o processo.</p>
             </div>
           </div>
         </div>
@@ -582,9 +560,7 @@
       <section class="bg-forest-950 text-white py-20 md:py-24">
         <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div class="space-y-3 max-w-xl">
-            <span class="block text-xs font-bold tracking-widest uppercase text-limebrand-300">
-              O próximo passo é mais simples do que parece.
-            </span>
+            <span class="block text-xs font-bold tracking-widest uppercase text-limebrand-300"> O próximo passo é mais simples do que parece. </span>
             <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
               Vamos colocar sua<br />
               Empresa em destaque?
@@ -596,8 +572,7 @@
             <button
               type="button"
               data-open-modal
-              class="group inline-flex items-center gap-3 bg-limebrand-300 text-forest-950 text-sm font-extrabold px-7 py-4 rounded-full hover:bg-limebrand-400 transition-colors"
-            >
+              class="group inline-flex items-center gap-3 bg-limebrand-300 text-forest-950 text-sm font-extrabold px-7 py-4 rounded-full hover:bg-limebrand-400 transition-colors">
               <span>Solicitar orçamento</span>
               <span class="pill-arrow" aria-hidden="true">↗</span>
             </button>
@@ -625,32 +600,21 @@
     </footer>
 
     <!-- MODAL DE CONTATO PROTEGIDO COM FIREBASE -->
-    <div
-      id="modal-contato"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-titulo"
-      class="fixed inset-0 z-50 hidden items-center justify-center p-4"
-    >
+    <div id="modal-contato" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
       <div id="modal-overlay" class="fixed inset-0 bg-forest-950/70 backdrop-blur-sm"></div>
 
       <div class="relative z-10 w-full max-w-lg bg-sage-50 rounded-3xl p-6 sm:p-8 shadow-2xl border border-black/10 max-h-[90vh] overflow-y-auto">
         <div class="flex items-start justify-between gap-4 mb-6">
           <div>
-            <span class="inline-block bg-limebrand-300 text-forest-950 text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">
-              Solicitar orçamento
-            </span>
-            <h3 id="modal-titulo" class="text-xl sm:text-2xl font-extrabold text-forest-950">
-              Vamos conversar sobre o seu negócio
-            </h3>
+            <span class="inline-block bg-limebrand-300 text-forest-950 text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2"> Solicitar orçamento </span>
+            <h3 id="modal-titulo" class="text-xl sm:text-2xl font-extrabold text-forest-950">Vamos conversar sobre o seu negócio</h3>
           </div>
 
           <button
             id="btn-fechar-modal"
             type="button"
             class="w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-forest-950 font-bold shrink-0"
-            aria-label="Fechar janela de orçamento"
-          >
+            aria-label="Fechar janela de orçamento">
             <span aria-hidden="true">✕</span>
           </button>
         </div>
@@ -674,8 +638,7 @@
           <button
             id="btn-login-google"
             type="button"
-            class="w-full inline-flex items-center justify-center gap-3 bg-forest-950 text-white text-sm font-semibold py-3.5 px-5 rounded-full hover:bg-[#1e352c] transition-colors"
-          >
+            class="w-full inline-flex items-center justify-center gap-3 bg-forest-950 text-white text-sm font-semibold py-3.5 px-5 rounded-full hover:bg-[#1e352c] transition-colors">
             Continuar com Google
           </button>
 
@@ -702,8 +665,7 @@
               required
               maxlength="120"
               placeholder="Ex.: Studio Botânica"
-              class="w-full rounded-xl border border-black/20 bg-white px-4 py-2.5 text-sm focus:border-forest-950"
-            />
+              class="w-full rounded-xl border border-black/20 bg-white px-4 py-2.5 text-sm focus:border-forest-950" />
           </div>
 
           <div class="grid sm:grid-cols-2 gap-3">
@@ -736,8 +698,7 @@
               autocomplete="tel"
               maxlength="60"
               placeholder="(15) 99999-9999"
-              class="w-full rounded-xl border border-black/20 bg-white px-4 py-2.5 text-sm focus:border-forest-950"
-            />
+              class="w-full rounded-xl border border-black/20 bg-white px-4 py-2.5 text-sm focus:border-forest-950" />
           </div>
 
           <div>
@@ -750,8 +711,7 @@
               minlength="10"
               maxlength="2000"
               placeholder="Ex.: Tenho uma cafeteria e quero organizar nosso perfil no Google Maps e criar um site simples."
-              class="w-full rounded-xl border border-black/20 bg-white px-4 py-2.5 text-sm focus:border-forest-950"
-            ></textarea>
+              class="w-full rounded-xl border border-black/20 bg-white px-4 py-2.5 text-sm focus:border-forest-950"></textarea>
           </div>
 
           <button id="btn-submit-orcamento" type="submit" class="w-full bg-forest-950 text-white text-sm font-bold py-3.5 px-6 rounded-full hover:bg-[#1e352c] transition-colors">
@@ -763,9 +723,7 @@
         <div id="etapa-sucesso" class="hidden text-center py-6 space-y-4">
           <div class="w-12 h-12 rounded-full bg-limebrand-300 text-forest-950 font-extrabold text-xl flex items-center justify-center mx-auto" aria-hidden="true">✓</div>
           <h4 class="text-xl font-extrabold text-forest-950">Solicitação enviada!</h4>
-          <p class="text-sm text-forest-950/80 max-w-sm mx-auto">
-            Recebemos suas informações com segurança. Em breve a equipe da GBR's Serviços Digitais entra em contato pelo canal escolhido.
-          </p>
+          <p class="text-sm text-forest-950/80 max-w-sm mx-auto">Recebemos suas informações com segurança. Em breve a equipe da GBR's Serviços Digitais entra em contato pelo canal escolhido.</p>
           <button id="btn-novo-envio" type="button" class="text-xs font-bold underline text-forest-950/85 hover:text-forest-950">Enviar outra mensagem</button>
         </div>
       </div>
